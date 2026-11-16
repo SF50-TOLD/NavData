@@ -54,6 +54,7 @@ jobs:
         run: swift build -v
   documentation:
     name: Build Documentation
+    if: github.event_name != 'push'
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7.0.1
@@ -76,11 +77,10 @@ jobs:
            --warnings-as-errors
   lint:
     name: Run SwiftLint
-    runs-on: macos-26
+    runs-on: ubuntu-latest
+    container: ghcr.io/realm/swiftlint:0.65.1
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Install SwiftLint
-        run: brew install swiftlint
       - name: Run SwiftLint
         run: swiftlint --strict
   swift-format:
