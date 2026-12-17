@@ -17,12 +17,12 @@ jobs:
     name: Generate Documentation
     permissions:
       contents: read
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: SwiftyLab/setup-swift@v1.14.2
+      - uses: maxim-lobanov/setup-xcode@v1.7.0
         with:
-          swift-version: "6.4"
+          xcode-version: "27"
       - name: Cache SwiftPM build products
         uses: actions/cache@v6.1.0
         with:
@@ -30,7 +30,7 @@ jobs:
             .build
             ~/.cache/org.swift.swiftpm
             ~/Library/Caches/org.swift.swiftpm
-          key: swiftpm-doc-deploy-macos-26-swift6.4-${{ hashFiles('Package.resolved') }}
+          key: swiftpm-doc-deploy-xcode27-${{ hashFiles('Package.resolved') }}
       - name: Build
         run: |
           swift package \
